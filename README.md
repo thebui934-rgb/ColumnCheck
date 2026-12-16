@@ -12,8 +12,9 @@ A second release on the same day: `V1.261216.2`.
 | Path | What it is |
 |---|---|
 | `src/ColumnCheck.html` | **The app.** Replace this file with each new version. |
-| `src/launcher.ps1` | Licence check → update check → opens the app in its own Edge/Chrome window |
-| `src/launcher.nsi`, `src/ColumnCheck.ico` | Builds the small `ColumnCheck.exe` that starts the launcher without a console window |
+| `src/desktop.js` | Licence check and update check, inserted into the app when it is built |
+| `src/ColumnCheck.ico`, `src/ColumnCheck_logo.svg` | App logo (shortcuts and window icon) |
+| `src/launcher.ps1`, `src/launcher.nsi` | Old starter program, **no longer used** (Windows Defender flagged ColumnCheck.exe). Safe to delete. |
 | `src/Install_ColumnCheck.bat`, `src/install.ps1` | Installer |
 | `src/Uninstall_ColumnCheck.bat` | Uninstaller (keeps licence and saved work) |
 | `src/licence_public.xml` | Public key used to check licence keys (safe to share) |
@@ -27,13 +28,13 @@ The **private key and licence maker are NOT in this repo** and must never be add
 2. Releases › **Draft a new release** › Choose a tag › type the new version, e.g. `V1.261220` › Create new tag.
 3. In the description write what's new (users see this in the update warning). Click **Publish release**.
 4. Wait about 1 minute (Actions tab shows progress). The release gets `ColumnCheck.zip`, `ColumnCheck_V1.261220.zip`, `Install_ColumnCheck.bat` and `version.json`.
-5. Next time anyone opens ColumnCheck it shows "A new version is available … Update now?".
+5. Next time anyone opens ColumnCheck, a yellow bar at the bottom says a new version is available, with the release notes and a **Download update** button. They run the downloaded `Install_ColumnCheck.bat`, then reopen ColumnCheck.
 
 ## Install on a computer
 - Download `Install_ColumnCheck.bat` from the latest release and double-click it (downloads and installs the latest version), **or**
 - unzip `ColumnCheck_V….zip` and double-click `Install_ColumnCheck.bat` inside it (works offline).
 
-Installed to `%LOCALAPPDATA%\Programs\ColumnCheck`. Licence key, saved work and update backups are kept in `%APPDATA%\ColumnCheck`.
+Installed to `%LOCALAPPDATA%\Programs\ColumnCheck`. The shortcuts open the app in an Edge (or Chrome) app window with its own profile in `%APPDATA%\ColumnCheck\browser`, which holds the licence key and saved work and survives updates. No .exe is installed.
 
 ## Licence keys
 On a new PC the app asks for a key and shows the PC's Machine ID. Make a key with the private licence maker:
