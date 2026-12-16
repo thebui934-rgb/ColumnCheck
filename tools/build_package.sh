@@ -22,7 +22,7 @@ if n == 0: sys.exit('version text "ColumnCheck vX" not found in src/ColumnCheck.
 open('build/ColumnCheck/app/ColumnCheck.html', 'w', encoding='utf-8', newline='').write(s)
 EOF
 printf '%s' "$VER" > $P/app/version.txt
-cp src/licence_public.xml $P/app/
+cp src/licence_public.xml src/ColumnCheck.ico $P/app/
 printf '{\n  "updateBase": "%s"\n}\n' "$BASE" > $P/config.json
 cp src/launcher.ps1 src/install.ps1 LICENSE.txt $P/
 # Windows PowerShell 5.1 needs a UTF-8 BOM to read the dash/ellipsis characters correctly

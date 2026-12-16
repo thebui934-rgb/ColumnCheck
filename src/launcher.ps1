@@ -114,6 +114,26 @@ if ($cfg.updateBase -and $cfg.updateBase -notmatch '<') {
     } catch { Log "update check skipped: $($_.Exception.Message)" }
 }
 
+# ---------------------------------------------------------------- keep shortcut icons current
+# Shortcuts made by an older install point at an older icon; point them at app\ColumnCheck.ico
+try {
+    $ico = Join-Path $Here 'app\ColumnCheck.ico'
+    if (Test-Path $ico) {
+        $sh = New-Object -ComObject WScript.Shell; $changed = $false
+        foreach ($lnk in @((Join-Path ([Environment]::GetFolderPath('Desktop')) 'ColumnCheck.lnk'), (Join-Path ([Environment]::GetFolderPath('Programs')) 'ColumnCheck\ColumnCheck.lnk'))) {
+            if (Test-Path $lnk) {
+                $s = $sh.CreateShortcut($lnk)
+                if ($s.IconLocation -ne "$ico,0") { $s.IconLocation = "$ico,0"; $s.Save(); $changed = $true }
+            }
+        }
+        if ($changed) {
+            Set-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\ColumnCheck' -Name DisplayIcon -Value $ico -ErrorAction SilentlyContinue
+            Start-Process "$env:SystemRoot\System32\ie4uinit.exe" -ArgumentList '-show' -WindowStyle Hidden -ErrorAction SilentlyContinue   # refresh Windows icon cache
+            Log 'shortcut icons updated'
+        }
+    }
+} catch { Log "shortcut icon update skipped: $($_.Exception.Message)" }
+
 # ---------------------------------------------------------------- open app window
 $url = 'file:///' + ($AppHtml -replace '\\', '/')
 $profileDir = Join-Path $Data 'browser'   # saved inputs/projects (browser storage) live here and survive updates

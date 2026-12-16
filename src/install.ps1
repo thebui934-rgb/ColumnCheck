@@ -20,14 +20,14 @@ try {
     New-Item -ItemType Directory -Force -Path $startMenu | Out-Null
     foreach ($lnk in @((Join-Path ([Environment]::GetFolderPath('Desktop')) 'ColumnCheck.lnk'), (Join-Path $startMenu 'ColumnCheck.lnk'))) {
         $s = $sh.CreateShortcut($lnk); $s.TargetPath = $exe; $s.WorkingDirectory = $Dest
-        $s.IconLocation = "$exe,0"; $s.Description = 'RC column design to AS 3600'; $s.Save()
+        $s.IconLocation = "$(Join-Path $Dest 'app\ColumnCheck.ico'),0"; $s.Description = 'RC column design to AS 3600'; $s.Save()
     }
     $u = $sh.CreateShortcut((Join-Path $startMenu 'Uninstall ColumnCheck.lnk'))
     $u.TargetPath = Join-Path $Dest 'Uninstall_ColumnCheck.bat'; $u.Save()
 
     $key = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\ColumnCheck'
     New-Item -Path $key -Force | Out-Null
-    $vals = @{ DisplayName = 'ColumnCheck'; DisplayVersion = "V$ver"; Publisher = 'ColumnCheck'; DisplayIcon = "$exe,0"
+    $vals = @{ DisplayName = 'ColumnCheck'; DisplayVersion = "V$ver"; Publisher = 'ColumnCheck'; DisplayIcon = "$(Join-Path $Dest 'app\ColumnCheck.ico')"
                InstallLocation = $Dest; UninstallString = "`"$(Join-Path $Dest 'Uninstall_ColumnCheck.bat')`""; NoModify = 1; NoRepair = 1 }
     foreach ($k in $vals.Keys) { New-ItemProperty -Path $key -Name $k -Value $vals[$k] -Force | Out-Null }
 
