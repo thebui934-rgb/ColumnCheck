@@ -1,0 +1,18 @@
+ColumnCheck – RC column design to AS 3600-2018
+Copyright (c) 2026 Kevin Bui. All rights reserved.
+
+LICENCE
+1. This software is licensed, not sold. A valid licence key lets the named
+   licensee use ColumnCheck until the expiry date in the key.
+2. You may not copy, modify, share, sell, sub-license or reverse-engineer the
+   software, or give your licence key to anyone else, without written consent
+   from the copyright owner.
+
+ENGINEERING DISCLAIMER
+3. ColumnCheck is a calculation aid only. All input, output and design
+   decisions must be checked and approved by a suitably qualified and
+   registered structural engineer, who remains fully responsible for the
+   design.
+4. The software is provided "as is", without warranty of any kind. To the
+   extent permitted by law, the copyright owner accepts no liability for any
+   loss, damage or claim arising from its use.
