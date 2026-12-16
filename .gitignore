@@ -1,0 +1,6 @@
+build/
+dist/
+notes.txt
+*.pem
+*private*
+make_licence.py
