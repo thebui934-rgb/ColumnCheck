@@ -1,0 +1,32 @@
+# Publish a new ColumnCheck version:
+#   1. Replace src/ColumnCheck.html with the new file and commit it.
+#   2. On GitHub: Releases > Draft a new release > new tag e.g. V1.261220,
+#      write "What's new" in the description, then Publish release.
+#   3. This workflow builds the package and attaches it to that release (about 1 minute).
+#      Every installed ColumnCheck warns about the update the next time it is opened.
+name: Build ColumnCheck release
+on:
+  release:
+    types: [published]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install NSIS
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq nsis zip
+      - name: Build package
+        env:
+          NOTES: ${{ github.event.release.body }}
+        run: |
+          printf '%s' "$NOTES" > notes.txt
+          bash tools/build_package.sh "${{ github.event.release.tag_name }}" \
+            "https://github.com/${{ github.repository }}/releases/latest/download" notes.txt
+      - name: Attach files to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release upload "${{ github.event.release.tag_name }}" \
+            dist/ColumnCheck.zip dist/ColumnCheck_V*.zip dist/Install_ColumnCheck.bat dist/version.json --clobber
